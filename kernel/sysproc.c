@@ -142,3 +142,20 @@ sys_sumados(void)
     return a + b;
 
 }
+
+
+uint64
+
+sys_setpriority(void)
+
+{
+
+  int pid, pr;
+
+  argint(0, &pid);
+
+  argint(1, &pr);
+
+  return setpriority(pid, pr);
+
+}

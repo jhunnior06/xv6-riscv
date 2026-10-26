@@ -27,6 +27,7 @@ int uptime(void);
 int sync(void);
 int hello(void);
 int sumados(int, int);
+int setpriority(int pid, int pr);
 
 // ulib.c
 int stat(const char *, struct stat *);

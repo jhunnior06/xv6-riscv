@@ -124,6 +124,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->priority = 5;             // prioridad predeterminada
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -274,6 +275,7 @@ kfork(void)
     return -1;
   }
   np->sz = p->sz;
+  np->priority = p->priority;  // el hijo hereda la prioridad
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);
@@ -700,4 +702,27 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+
+
+int
+
+setpriority(int pid, int pr)
+
+{
+
+  struct proc *p = myproc();
+
+  if(pr < 1 || pr > 10 || pid != p->pid)
+
+    return -1;
+
+  acquire(&p->lock);
+
+  p->priority = pr;
+
+  release(&p->lock);
+
+  return 0;
+
 }
