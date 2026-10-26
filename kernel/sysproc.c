@@ -110,3 +110,35 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+uint64
+
+sys_hello(void)
+
+{
+    printk("Syscall ejecutada por el proceso %d\n", myproc()->pid);
+    return 0;
+
+}
+
+uint64
+
+sys_sumados(void)
+
+{
+
+    int a, b;
+
+
+
+    argint(0, &a);
+
+    argint(1, &b);
+
+
+
+    printk("Kernel: %d + %d = %d\n", a, b, a + b);
+
+    return a + b;
+
+}

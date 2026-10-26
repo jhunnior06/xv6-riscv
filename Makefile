@@ -150,6 +150,14 @@ UPROGS=\
 	$U/_forphan\
 	$U/_dorphan\
 	$U/_sync\
+        $U/_hello\
+        $U/_sumatest\
+	$U/_procesos\
+	$U/_procexec\
+	$U/_procesos2\
+	$U/_medirproc\
+	$U/_comandos5\
+
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

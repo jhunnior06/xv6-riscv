@@ -32,6 +32,7 @@ fetchstr(uint64 addr, char *buf, int max)
 }
 
 static uint64
+
 argraw(int n)
 {
   struct proc *p = myproc();
@@ -48,6 +49,7 @@ argraw(int n)
     return p->trapframe->a4;
   case 5:
     return p->trapframe->a5;
+
   }
   panic("argraw");
   return -1;
@@ -103,6 +105,8 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
+extern uint64 sys_hello(void);
+extern uint64 sys_sumados(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -130,10 +134,14 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+  [SYS_hello]   sys_hello,
+  [SYS_sumados] = sys_sumados,
+
   // clang-format on
 };
 
 void
+
 syscall(void)
 {
   int num;
@@ -149,3 +157,4 @@ syscall(void)
     p->trapframe->a0 = -1;
   }
 }
+
