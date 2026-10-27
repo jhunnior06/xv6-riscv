@@ -157,6 +157,9 @@ UPROGS=\
 	$U/_procesos2\
 	$U/_medirproc\
 	$U/_comandos5\
+        $U/_testprior\
+        $U/_services\
+        $U/_testsleep\
 
 
 fs.img: mkfs/mkfs README $(UPROGS)
