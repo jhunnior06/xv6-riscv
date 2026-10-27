@@ -427,49 +427,146 @@ kwait(uint64 addr)
 //  - swtch to start running that process.
 //  - eventually that process transfers control
 //    via swtch back to the scheduler.
+
+
+
+
+#define SCHED_PRIORIDAD 1
+
+
+
+#if SCHED_PRIORIDAD
+
 void
+
 scheduler(void)
+
 {
-  struct proc *p;
+
+  struct proc *p, *best;
+
   struct cpu *c = mycpu();
 
+  int start = 0, i, idx, bestprio;
+
   c->proc = 0;
-  for (;;) {
-    // The most recent process to run may have had interrupts
-    // turned off; enable them to avoid a deadlock if all
-    // processes are waiting. Then turn them back off
-    // to avoid a possible race between an interrupt
-    // and wfi.
+
+
+
+  for(;;) {
+
     intr_on();
+
     intr_off();
 
-    int found = 0;
-    for (p = proc; p < &proc[NPROC]; p++) {
+    best = 0;
+
+    bestprio = 11;
+
+    for(i = 0; i < NPROC; i++) {
+
+      idx = (start + i) % NPROC;
+
+      p = &proc[idx];
+
       acquire(&p->lock);
-      if (p->state == RUNNABLE) {
-        // Switch to chosen process.  It is the process's job
-        // to release its lock and then reacquire it
-        // before jumping back to us.
+
+      if(p->state == RUNNABLE && p->priority < bestprio) {
+
+        best = p;
+
+        bestprio = p->priority;
+
+      }
+
+      release(&p->lock);
+
+    }
+
+    if(best != 0) {
+
+      acquire(&best->lock);
+
+      if(best->state == RUNNABLE && best->priority == bestprio) {
+
+        start = (best - proc + 1) % NPROC;
+
+        best->state = RUNNING;
+
+        c->proc = best;
+
+        swtch(&c->context, &best->context);
+
+        c->proc = 0;
+
+      }
+
+      release(&best->lock);
+
+    }
+
+  }
+
+}
+
+#else
+
+void
+
+scheduler(void)
+
+{
+
+  struct proc *p;
+
+  struct cpu *c = mycpu();
+
+
+
+  c->proc = 0;
+
+  for(;;){
+
+    intr_on();
+
+    intr_off();
+
+
+    int found = 0;
+
+    for(p = proc; p < &proc[NPROC]; p++) {
+
+      acquire(&p->lock);
+
+      if(p->state == RUNNABLE) {
+
         p->state = RUNNING;
+
         c->proc = p;
+
         swtch(&c->context, &p->context);
 
-        // Don't re-enable interrupts on release.
         mycpu()->intena = 0;
 
-        // Process is done running for now.
-        // It should have changed its p->state before coming back.
         c->proc = 0;
+
         found = 1;
+
       }
+
       release(&p->lock);
+
     }
-    if (found == 0) {
-      // nothing to run; stop running on this core until an interrupt.
+
+    if(found == 0)
+
       asm volatile("wfi");
-    }
+
   }
+
 }
+
+#endif
 
 // Switch to scheduler.  Must hold only p->lock
 // and have changed proc->state. Saves and restores
