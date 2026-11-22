@@ -185,3 +185,10 @@ void            virtio_disk_intr(void);
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x) / sizeof((x)[0]))
+
+// semaphore.c
+void            sem_init_all(void);
+int             sem_alloc(const char *, int);
+int             sem_free(int);
+int             sem_wait(int);
+int             sem_signal(int);
