@@ -40,3 +40,59 @@ sem_alloc(const char *name, int initial)
   }
   return -1;
 }
+
+int
+sem_free(int id)
+{
+  if(id < 0 || id >= MAX_SEMAPHORES) return -1;
+  struct semaphore *s = &sems[id];
+  acquire(&s->lock);
+  if(!s->used || s->waiters){
+    release(&s->lock);
+    return -1;
+  }
+  s->used = 0;
+  s->value = 0;
+  s->name[0] = 0;
+  release(&s->lock);
+  return 0;
+}
+
+// P(S) / wait
+int
+sem_wait(int id)
+{
+  if(id < 0 || id >= MAX_SEMAPHORES) return -1;
+  struct semaphore *s = &sems[id];
+  acquire(&s->lock);
+  if(!s->used){ release(&s->lock); return -1; }
+  while(s->value == 0){
+    if(killed(myproc())){ release(&s->lock); return -1; }
+    s->waiters++;
+    sleep_prepare(s);
+    release(&s->lock);
+    sleep();
+    acquire(&s->lock);
+    s->waiters--;
+  }
+  if(killed(myproc())){ release(&s->lock); return -1; }
+  s->value--;
+  release(&s->lock);
+  return 0;
+}
+
+// V(S) / signal
+int
+sem_signal(int id)
+{
+  if(id < 0 || id >= MAX_SEMAPHORES) return -1;
+  struct semaphore *s = &sems[id];
+  acquire(&s->lock);
+  if(!s->used || s->value == 2147483647){
+    release(&s->lock); return -1;
+  }
+  s->value++;
+  wakeup(s);
+  release(&s->lock);
+  return 0;
+}
