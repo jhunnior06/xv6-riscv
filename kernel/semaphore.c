@@ -96,3 +96,57 @@ sem_signal(int id)
   release(&s->lock);
   return 0;
 }
+
+// ---------------------------------------------------------------------------
+// Búfer circular didáctico residente en el kernel (compartido entre procesos).
+// ---------------------------------------------------------------------------
+#define BUFSIZE 4
+static int slots[BUFSIZE], in, out;
+static struct spinlock pc_lock;
+
+void
+pc_init(void)
+{
+  initlock(&pc_lock, "pc");
+}
+
+int
+pc_reset(void)
+{
+  acquire(&pc_lock);
+  in = out = 0;
+  for(int i = 0; i < BUFSIZE; i++) slots[i] = -1;
+  release(&pc_lock);
+  return 0;
+}
+
+// Sin el mutex de usuario, la lectura del índice y su actualización no son
+// atómicas: yield() amplía la ventana para que se vea la condición de carrera.
+int
+pc_put(int item)
+{
+  acquire(&pc_lock);
+  int pos = in;
+  release(&pc_lock);
+  yield();
+  acquire(&pc_lock);
+  slots[pos] = item;
+  in = (pos + 1) % BUFSIZE;
+  release(&pc_lock);
+  return 0;
+}
+
+int
+pc_get(void)
+{
+  acquire(&pc_lock);
+  int pos = out;
+  release(&pc_lock);
+  yield();
+  acquire(&pc_lock);
+  int item = slots[pos];
+  slots[pos] = -1;
+  out = (pos + 1) % BUFSIZE;
+  release(&pc_lock);
+  return item;
+}
