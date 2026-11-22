@@ -50,3 +50,6 @@ entry("sem_alloc");
 entry("sem_free");
 entry("sem_wait");
 entry("sem_signal");
+entry("pc_reset");
+entry("pc_put");
+entry("pc_get");

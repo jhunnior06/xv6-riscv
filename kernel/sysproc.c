@@ -193,3 +193,15 @@ sys_sem_signal(void)
   argint(0, &id);
   return sem_signal(id);
 }
+
+uint64 sys_pc_reset(void) { return pc_reset(); }
+
+uint64
+sys_pc_put(void)
+{
+  int item;
+  argint(0, &item);
+  return pc_put(item);
+}
+
+uint64 sys_pc_get(void) { return pc_get(); }

@@ -21,6 +21,7 @@ main()
     kvminithart();      // turn on paging
     procinit();         // process table
     sem_init_all();     // tabla de semaforos (Lab 07)
+    pc_init();          // bufer productor-consumidor (Lab 07)
     trapinit();         // trap vectors
     trapinithart();     // install kernel trap vector
     plicinit();         // set up interrupt controller

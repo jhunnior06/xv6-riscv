@@ -112,6 +112,9 @@ extern uint64 sys_sem_alloc(void);
 extern uint64 sys_sem_free(void);
 extern uint64 sys_sem_wait(void);
 extern uint64 sys_sem_signal(void);
+extern uint64 sys_pc_reset(void);
+extern uint64 sys_pc_put(void);
+extern uint64 sys_pc_get(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -148,6 +151,9 @@ static uint64 (*syscalls[])(void) = {
   [SYS_sem_free] = sys_sem_free,
   [SYS_sem_wait] = sys_sem_wait,
   [SYS_sem_signal] = sys_sem_signal,
+  [SYS_pc_reset] = sys_pc_reset,
+  [SYS_pc_put] = sys_pc_put,
+  [SYS_pc_get] = sys_pc_get,
 };
 
 void
