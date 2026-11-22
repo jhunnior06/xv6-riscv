@@ -159,3 +159,37 @@ sys_setpriority(void)
   return setpriority(pid, pr);
 
 }
+
+uint64
+sys_sem_alloc(void)
+{
+  char name[16];
+  int initial;
+  if(argstr(0, name, sizeof(name)) < 0) return -1;
+  argint(1, &initial);
+  return sem_alloc(name, initial);
+}
+
+uint64
+sys_sem_free(void)
+{
+  int id;
+  argint(0, &id);
+  return sem_free(id);
+}
+
+uint64
+sys_sem_wait(void)
+{
+  int id;
+  argint(0, &id);
+  return sem_wait(id);
+}
+
+uint64
+sys_sem_signal(void)
+{
+  int id;
+  argint(0, &id);
+  return sem_signal(id);
+}
