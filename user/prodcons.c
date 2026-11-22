@@ -1,5 +1,5 @@
 // Lab 07 - Problema del productor-consumidor con semáforos en xv6-riscv.
-// Uso:  producer_consumer [sync|nosync]      (sync es el modo por defecto)
+// Uso:  prodcons [sync|nosync]      (sync es el modo por defecto)
 //
 // 2 productores generan 12 enteros únicos (0..11); 2 consumidores retiran 6
 // cada uno del búfer circular del kernel (capacidad 4). Los consumidores envían
@@ -67,7 +67,7 @@ main(int argc, char *argv[])
     if(strcmp(argv[1], "nosync") == 0)
       sync = 0;
     else if(strcmp(argv[1], "sync") != 0){
-      fprintf(2, "uso: producer_consumer [sync|nosync]\n");
+      fprintf(2, "uso: prodcons [sync|nosync]\n");
       exit(1);
     }
   }

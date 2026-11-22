@@ -151,7 +151,7 @@ UPROGS=\
 	$U/_forphan\
 	$U/_dorphan\
 	$U/_sync\
-	$U/_producer_consumer\
+	$U/_prodcons\
         $U/_hello\
         $U/_sumatest\
 	$U/_procesos\
