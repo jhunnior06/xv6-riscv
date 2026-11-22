@@ -46,3 +46,7 @@ entry("sync");
 entry("hello");
 entry("sumados");
 entry("setpriority");
+entry("sem_alloc");
+entry("sem_free");
+entry("sem_wait");
+entry("sem_signal");
