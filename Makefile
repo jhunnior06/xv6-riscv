@@ -132,6 +132,7 @@ mkfs/mkfs: mkfs/mkfs.c $K/fs.h $K/param.h
 
 UPROGS=\
 	$U/_cat\
+	$U/_lazycompare\
 	$U/_memmenu\
 	$U/_memexper\
 	$U/_memtest\
