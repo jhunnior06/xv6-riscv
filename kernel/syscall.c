@@ -118,6 +118,7 @@ extern uint64 sys_pc_get(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
+extern uint64 sys_getmem(void);
 static uint64 (*syscalls[])(void) = {
   // clang-format off
   [SYS_fork]    = sys_fork,
@@ -154,6 +155,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_pc_reset] = sys_pc_reset,
   [SYS_pc_put] = sys_pc_put,
   [SYS_pc_get] = sys_pc_get,
+[SYS_getmem]   = sys_getmem,
 };
 
 void

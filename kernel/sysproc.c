@@ -205,3 +205,10 @@ sys_pc_put(void)
 }
 
 uint64 sys_pc_get(void) { return pc_get(); }
+
+// Lab 09: devuelve el tamano del espacio de usuario del proceso actual (bytes).
+uint64
+sys_getmem(void)
+{
+  return myproc()->sz;
+}
